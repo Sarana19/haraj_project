@@ -13,7 +13,7 @@ $totalItems      = $conn->query("SELECT COUNT(*) as ads FROM ads")->fetch_assoc(
 $latestUsers = $conn->query("SELECT username FROM users ORDER BY id DESC LIMIT 5");
 
 // آخر 5 منتجات
-$latestItems = $conn->query("SELECT title FROM ads ORDER BY id DESC LIMIT 5");
+$latestItems = $conn->query("SELECT id, title FROM ads ORDER BY id DESC LIMIT 5");
 
 ?>
 <!doctype html>
@@ -121,8 +121,8 @@ $latestItems = $conn->query("SELECT title FROM ads ORDER BY id DESC LIMIT 5");
         <?php while($item = $latestItems->fetch_assoc()): ?>
           <div class="list-item d-flex justify-content-between align-items-center">
             <div><?= $item['title'] ?></div>
-            <button class="btn btn-danger btn-sm" onclick="confirmDelete(<?= $ad['id'] ?>)">
-              delete
+            <button class="btn btn-danger btn-sm" onclick="confirmDelete(<?= $item['id'] ?>)">
+              Delete
             </button>
           </div>
         <?php endwhile; ?>
