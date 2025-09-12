@@ -2,7 +2,13 @@
 session_start();
 require 'db.php';
 
-$user_id = $_SESSION['user_id'] ?? 1;
+if (!isset($_SESSION['user_id'])) {
+    
+    header("Location: login.php");
+    exit();
+}
+
+$user_id = $_SESSION['user_id']; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload'])) {
     $title       = trim($_POST['title']);
@@ -204,3 +210,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload'])) {
 
 </body>
 </html>
+
